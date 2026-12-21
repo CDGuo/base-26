@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Base 26 Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <button id="focus-toggle" data-sym="focus_on" title="Show only the result"></button>
+
+  <nav class="tabs">
+    <button class="tab active" data-page="timer" aria-label="Timer">
+      <span class="tab-sym" data-sym="tab_timer"></span>
+      <span class="tab-label">Timer</span>
+    </button>
+    <button class="tab" data-page="calc" aria-label="Calculator">
+      <span class="tab-sym" data-sym="tab_calc"></span>
+      <span class="tab-label">Calculator</span>
+    </button>
+    <button class="tab" data-page="convert" aria-label="Converter">
+      <span class="tab-sym" data-sym="tab_convert"></span>
+      <span class="tab-label">Converter</span>
+    </button>
+    <button class="tab" data-page="info" aria-label="Information">
+      <span class="tab-sym" data-sym="tab_info"></span>
+      <span class="tab-label">About</span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- TIMER -->
+    <section class="page active" id="page-timer">
+      <div class="tokens result" id="timer-result"></div>
+      <div class="controls">
+        <button class="sym-btn" id="timer-toggle" aria-label="Start or pause">
+          <span class="btn-sym" data-sym="play"></span>
+        </button>
+        <button class="sym-btn" id="timer-reset" aria-label="Restart from zero">
+          <span class="btn-sym" data-sym="reset"></span>
+        </button>
+      </div>
+      <div class="controls scale">
+        <button class="sym-btn has-label" id="scale-down" aria-label="Decrease the multiplier">
+          <span class="btn-sym" data-sym="scale_down"></span>
+          <span class="btn-label">Decrease multiplier</span>
+        </button>
+        <div class="tokens small" id="scale-display"></div>
+        <button class="sym-btn has-label" id="scale-up" aria-label="Increase the multiplier">
+          <span class="btn-sym" data-sym="scale_up"></span>
+          <span class="btn-label">Increase multiplier</span>
+        </button>
+        <button class="sym-btn has-label arrow-btn" id="scale-mode" aria-label="Swap between multiply and divide">
+          <span class="btn-sym" data-sym="scale_mode"></span>
+          <span class="btn-label">Swap × / ÷</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section class="page" id="page-calc">
+      <div class="tokens small expr" id="calc-expr"></div>
+      <div class="tokens result" id="calc-result"></div>
+      <div class="ops" id="calc-ops"></div>
+      <div class="keypad" id="calc-keys"></div>
+    </section>
+
+    <!-- CONVERTER -->
+    <section class="page" id="page-convert">
+      <div class="controls">
+        <div class="tokens small" id="conv-label"></div>
+        <button class="sym-btn has-label arrow-btn" id="conv-swap" aria-label="Swap direction">
+          <span class="btn-sym" data-sym="swap"></span>
+          <span class="btn-label">Swap direction</span>
+        </button>
+      </div>
+      <div class="tokens small expr" id="conv-input"></div>
+      <div class="tokens result" id="conv-result"></div>
+      <div class="ops" id="conv-ops"></div>
+      <div class="keypad" id="conv-keys"></div>
+    </section>
+
+    <!-- INFO -->
+    <section class="page" id="page-info">
+      <div class="info">
+        <h1>Base-26</h1>
+
+        <div class="info-block">
+          <p>This site implements a base-26 number system. The 26 digits are represented by the minor limbs of my body.
+            You are likely more accustomed to a base-10 system, represented with 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
+            Other common systems include binary (base-2) and hexadecimal (base-16).</p>
+        </div>
+
+        <div class="info-block">
+          <h2>Symbols</h2>
+          <p>Each symbol, with its the base-10 value.</p>
+          <div class="chart" id="digit-chart"></div>
+        </div>
+
+        <div class="info-block">
+          <h2><span class="head-sym" data-sym="tab_timer"></span>Timer</h2>
+          <p>Counts up from zero. <span class="inline-sym" data-sym="play"></span> to start; <span class="inline-sym" data-sym="pause"></span> to pause; <span class="inline-sym" data-sym="reset"></span> to restart. The multiplier changes speed (counts in seconds as default): (<span class="inline-sym" data-sym="scale_up"></span>) increases multiplier, (<span class="inline-sym" data-sym="scale_down"></span>) decreases multiplier, and <span class="inline-sym" data-sym="scale_mode"></span> switches between faster (<span class="inline-sym" data-sym="multiply"></span>) and slower (<span class="inline-sym" data-sym="divide"></span>).</p>
+        </div>
+
+        <div class="info-block">
+          <h2><span class="head-sym" data-sym="tab_calc"></span>Calculator</h2>
+          <p>Perform basic math with Base-26. Add <span class="inline-sym" data-sym="add"></span>, subtract <span class="inline-sym" data-sym="subtract"></span>, multiply <span class="inline-sym" data-sym="multiply"></span>, divide <span class="inline-sym" data-sym="divide"></span>, modulus <span class="inline-sym" data-sym="modulus"></span>, and root <span class="inline-sym" data-sym="root"></span>. Input values using keypad, choose an operation, enter the second value, then press equals <span class="inline-sym" data-sym="equals"></span>. <span class="inline-sym" data-sym="backspace"></span> to delete the last digit and <span class="inline-sym" data-sym="clear"></span> to clear everything.</p>
+        </div>
+
+        <div class="info-block">
+          <h2><span class="head-sym" data-sym="tab_convert"></span>Converter</h2>
+          <p>Converts between base-10 and base-26. <span class="inline-sym" data-sym="swap"></span> flips direction of conversion. Number above is your input value, number below is the converted value</p>
+        </div>
+
+        <p class="website-link"><a href="https://calvinguo.co/" target="_blank" rel="noopener noreferrer">calvinguo.co</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
