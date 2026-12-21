@@ -1,0 +1,358 @@
+
+/* =========================================================
+   FONT  (Inter, loaded from the local /fonts folder)
+   Weights loaded: 200, 300, 400, 500, 600, 700. The thin text uses --weight-light (see :root).
+   To switch fonts later: add @font-face rules for the new files, then
+   change --font in :root below.
+   To use a font already installed on computers, just change --font.
+   ========================================================= */
+@font-face {
+  font-family: "Inter";
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-ExtraLight.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-Light.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-Bold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-SemiBold.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/static/Inter_24pt-Regular.ttf") format("truetype");
+}
+
+:root {
+  --bg: #0d0d0d;
+  --fg: #fff;
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;   /* <- change the font here */
+  --weight-heading: 600;   /* Info page headings: 600 or 700 */
+  --weight-light: 300;   /* thin text weight: 200, 300, 400 or 500 */
+  --digit-xl: clamp(56px, 11vw, 140px);
+  --digit-sm: clamp(28px, 5vw, 48px);
+  --digit-key: clamp(34px, 5.5vw, 56px);       /* Info page digit chart */
+  --btn-key: clamp(27px, 4.4vw, 45px);         /* keypad buttons (20% smaller) */
+  --result-gap: clamp(28px, 9vh, 96px);        /* space under the big result number */
+  --btn-gray: #8a8a8a;                          /* buttons at rest; white on hover */
+  --btn-dim: 0.54;                              /* the same grey for images and videos */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Every button: just the symbol, no box ---------- */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--btn-gray);
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.15s, transform 0.1s;
+}
+button:hover { color: var(--fg); }
+button:active { transform: scale(0.88); }
+
+/* Custom symbol images (PNG / SVG) scale with the text size around them */
+.sym-img {
+  height: 1em;
+  width: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 5vw, 64px);
+  padding: 80px 0 8px;
+}
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: clamp(64px, 9vw, 96px);
+}
+.tab > * { transition: opacity 0.15s; }
+
+.tab-sym {
+  font-size: clamp(21px, 3.33vw, 32px);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-label {
+  font-size: clamp(12px, 1.8vw, 19px);
+  font-weight: 300;
+  white-space: nowrap;
+  opacity: 0;
+}
+.tab:hover .tab-label { opacity: 1; }
+.tab.active { color: var(--fg); }
+
+/* ---------- Pages ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.page {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vh, 32px);
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+}
+.page.active { display: flex; }
+
+/* ---------- Number display ---------- */
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  max-width: 96vw;
+}
+.tokens.result { --size: var(--digit-xl); min-height: var(--digit-xl); margin-bottom: var(--result-gap); }
+.tokens.small  { --size: var(--digit-sm); min-height: var(--digit-sm); }
+.expr { opacity: 0.7; }
+
+.tok {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tok.digit { width: var(--size); height: var(--size); }
+.tok.digit video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.tok .fb { font-size: calc(var(--size) * 0.7); font-weight: var(--weight-light); line-height: 1; }
+.tok.sym { font-size: calc(var(--size) * 0.7); font-weight: var(--weight-light); min-width: calc(var(--size) * 0.45); }
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+}
+.sym-btn {
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- Keypads ---------- */
+.ops {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(18px, 3.5vw, 40px);
+}
+.ops .sym-btn { font-size: clamp(24px, 3.6vw, 37px); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(13, var(--btn-key));
+  gap: 6px;
+  justify-content: center;
+}
+.keypad.numerals { grid-template-columns: repeat(5, var(--btn-key)); }
+.keypad .key {
+  width: var(--btn-key);
+  height: var(--btn-key);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.keypad .key .tokens { --size: var(--btn-key); }
+.keypad.numerals .key { font-size: calc(var(--btn-key) * 0.7); font-weight: var(--weight-light); }
+
+@media (max-width: 760px) {
+  .keypad { grid-template-columns: repeat(7, var(--btn-key)); }
+}
+
+/* ---------- Focus toggle (shows only the result) ---------- */
+#focus-toggle {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  font-size: clamp(22px, 3.2vw, 32px);
+  line-height: 1;
+  z-index: 10;
+}
+
+body.focus .tabs,
+body.focus .controls,
+body.focus .ops,
+body.focus .keypad,
+body.focus .expr {
+  display: none;
+}
+body.focus .tokens.result { margin-bottom: 0; }
+
+/* ---------- Info page ---------- */
+.info {
+  width: min(900px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding: 24px 0 64px;
+}
+.info h1 { margin: 0; font-size: clamp(28px, 4vw, 44px); font-weight: var(--weight-heading); }
+.info h2 { margin: 0 0 10px; font-size: clamp(18px, 2.2vw, 24px); font-weight: var(--weight-heading); }
+.info-block { display: flex; flex-direction: column; align-items: center; }
+.info p {
+  margin: 0 0 10px;
+  max-width: 64ch;
+  line-height: 1.6;
+  font-weight: 300;
+  font-size: clamp(15px, 1.7vw, 18px);
+  opacity: 0.85;
+}
+.info .website-link { margin-top: 4px; }
+.info a { color: var(--fg); text-underline-offset: 0.2em; }
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(13, var(--digit-key));
+  gap: 14px 6px;
+  justify-content: center;
+  margin-top: 8px;
+}
+.chart-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chart-cell .tokens { --size: var(--digit-key); }
+.chart-n { font-size: 13px; font-weight: 300; opacity: 0.7; }
+
+@media (max-width: 760px) {
+  .chart { grid-template-columns: repeat(7, var(--digit-key)); }
+}
+
+/* ---------- Button names shown below the symbol on hover ---------- */
+.has-label { position: relative; }
+.btn-sym {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 8em;
+  text-align: center;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: var(--weight-light);
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 2;
+}
+.has-label:hover .btn-label { opacity: 1; }
+
+/* ---------- Swap / mode arrows: exactly as tall as the small base-26 digit ----------
+   Inter's up-down arrow is 1.1436 times its font size tall, so the font size is the
+   digit height divided by that. The small shift centres the arrow's ink on the digit. */
+.arrow-btn .btn-sym {
+  --arrow-fs: calc(var(--digit-sm) / 1.1436);
+  font-size: var(--arrow-fs);
+  height: var(--digit-sm);
+  line-height: 1;
+  translate: 0 calc(var(--arrow-fs) * -0.0453);
+}
+.arrow-btn .sym-img {                      /* if you swap in your own image */
+  height: var(--digit-sm);
+  translate: 0 calc(var(--arrow-fs) * 0.0453);
+}
+
+/* ---------- Symbols shown inline in the Info text ---------- */
+.inline-sym {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1;
+  margin: 0 0.1em;
+}
+
+/* ---------- Buttons made of images: grey at rest, full colour on hover ---------- */
+button .sym-img { filter: brightness(var(--btn-dim)); transition: filter 0.15s; }
+button:hover .sym-img, .tab.active .sym-img { filter: none; }
+/* Base-26 video keys stay at full brightness; base-10 text keys remain grey at rest. */
+.keypad.numerals .key { color: var(--btn-gray); }
+
+/* ---------- Symbols beside the Info headings ---------- */
+.info h1, .info h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.head-sym { display: inline-flex; align-items: center; font-size: 1.1em; line-height: 1; }
+.head-digits { --size: 1.1em; gap: 2px; flex-wrap: nowrap; }
